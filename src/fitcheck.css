@@ -1,0 +1,51 @@
+  /* AI Fit Check prototype */
+  .afc-stats{margin-top:32px}
+  .afc{margin-top:36px;padding:20px;gap:18px;--t0:#8a8478;--t1:#257de0;--t2:#00a37f;--t3:#8b5cf6;--t4:#e0662a}
+  @media (prefers-color-scheme: dark){.afc{--t0:#a9a399;--t1:#4b97ee;--t2:#1fbf98;--t3:#a685fa;--t4:#ee8250}}
+  .afc *{min-width:0}
+  .afc [hidden]{display:none!important}
+  .afc-top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end}
+  .afc-pick{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted);flex:0 1 340px}
+  .afc-blurb{margin:0;color:var(--muted);font-size:15px;flex:1 1 260px}
+  .afc select{font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
+  .afc select:focus-visible,.afc input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .afc-twist{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft)}
+  .afc-twist span{font-weight:600;font-size:14px}
+  .afc-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .afc-seg button,.afc-btn{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:8px 14px;border-radius:999px;min-height:36px}
+  .afc-seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .afc-seg button:hover,.afc-btn:hover{color:var(--text)}
+  .afc-seg button[aria-pressed="true"]:hover{color:var(--bg)}
+  .afc-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .afc-out{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}
+  .afc fieldset{border:0;margin:0;padding:0}
+  .afc legend{font-weight:600;font-size:15px;padding:0 0 8px}
+  .afc-shape label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+  .afc-shape input{margin-top:4px;accent-color:var(--accent)}
+  .afc details{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:10px}
+  .afc summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0 10px}
+  .afc summary em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+  .afc-q{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-bottom:12px}
+  .afc-wr{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px}
+  .afc-wr input{accent-color:var(--accent);width:100%}
+  .afc-wr b{font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
+  .afc-verdict{border-top:3px solid var(--tc,var(--accent));padding-top:10px}
+  .afc-k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .afc-verdict b{display:block;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;margin:2px 0;color:var(--tc)}
+  .afc-status{font-size:14px;color:var(--muted)}
+  .afc-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 4px;padding:0}
+  .afc-ladder li{font-size:11px;font-weight:600;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted);line-height:1.2}
+  .afc-ladder li.now{background:var(--tc);border-color:var(--tc);color:#fff}
+  .afc-ladder li.target{border:2px dashed var(--tc);color:var(--text)}
+  .afc-dims{display:grid;gap:6px;margin:4px 0}
+  .afc-dim{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .afc-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .afc-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .afc-dim b{font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
+  .afc-out h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 0}
+  .afc-out ul{margin:0;padding-left:18px;font-size:14px}
+  .afc-out li{margin:3px 0}
+  .afc-out li.down{color:var(--muted)}
+  .afc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+  .afc-msg{font-size:13px;color:var(--muted)}
+  @media (max-width:760px){.afc-grid{grid-template-columns:1fr}.afc-out{position:static;order:-1}}

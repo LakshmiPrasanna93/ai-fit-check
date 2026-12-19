@@ -1,0 +1,29 @@
+  <section id="ai-fit-check" aria-labelledby="afc-h">
+    <div class="wrap">
+      <p class="eyebrow">Prototype · AI product judgement</p>
+      <h2 id="afc-h">AI Fit Check: should this feature be AI at all?</h2>
+      <p class="sub">Most AI feature ideas arrive with the answer already decided: "let's add AI." The harder product call is what kind of solution the problem needs. Sometimes that's a better page, sometimes a rule, a classic model, an assistant with a person in the loop, or, rarely, an agent that acts on its own. AI Fit Check scores a feature on value, data, risk and cost, applies four hard gates, and recommends the lowest tier that does the job, along with what is blocking a higher one and what would unlock it.</p>
+      <div class="stats afc-stats" role="list">
+        <div class="stat" role="listitem"><b>5</b><span>tiers, from No AI to a fully autonomous agent</span></div>
+        <div class="stat" role="listitem"><b>4</b><span>hard gates that override the weighted score</span></div>
+        <div class="stat" role="listitem"><b>8</b><span>B2B SaaS scenarios, two of them interactive twists</span></div>
+        <div class="stat" role="listitem"><b>{{tests}}</b><span>tests pass on the scoring engine</span></div>
+      </div>
+
+<!--FITCHECK-->
+
+      <div class="fcols" style="margin-top:28px">
+        <div><h4>Key decisions</h4><ul>
+          <li>A tier ladder, not yes/no: "use AI?" is the wrong question</li>
+          <li>Hard gates beat weights: a high average can't buy past a risk the business won't take</li>
+          <li>Every verdict names what would change it, so a "not yet" becomes a plan</li></ul></div>
+        <div><h4>What the scenarios show</h4><p>Only one of the eight lands on Agent. The same admin copilot is an assist while it suggests changes and drops to Rules once it applies them unreviewed. Ticket routing moves from Rules to Classic ML once there is a labelled set, and support reply drafts fall from GenAI assist to Rules when you weight cost first.</p></div>
+        <div><h4>How I tested it</h4><p>{{tests}} unit tests on the engine: every gate, the fallback path, weight sensitivity, both twists, and a check that each suggested change really flips the verdict when applied.</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn primary" href="https://github.com/LakshmiPrasanna93/ai-fit-check">View the repo</a>
+        <a class="btn" href="https://github.com/LakshmiPrasanna93/ai-fit-check/blob/main/docs/DECISIONS.md">Read the decision log</a>
+      </div>
+      <p class="sub" style="margin-top:16px;font-size:15px">Scenarios are synthetic and generic. Everything runs in your browser; nothing you enter is sent anywhere.</p>
+    </div>
+  </section>

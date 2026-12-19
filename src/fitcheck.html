@@ -1,0 +1,47 @@
+<div class="card afc" id="afc">
+  <div class="afc-top">
+    <label class="afc-pick">Scenario
+      <select id="afc-scen" aria-label="Choose a scenario"></select>
+    </label>
+    <p class="afc-blurb" id="afc-blurb"></p>
+  </div>
+  <div class="afc-twist" id="afc-twist" hidden>
+    <span id="afc-twist-label"></span>
+    <div class="afc-seg" id="afc-twist-opts" role="group"></div>
+  </div>
+  <div class="afc-grid">
+    <form class="afc-in" id="afc-form" onsubmit="return false">
+      <fieldset class="afc-shape">
+        <legend>What does the feature have to do?</legend>
+        <div id="afc-shapes"></div>
+      </fieldset>
+      <div id="afc-qs"></div>
+      <details class="afc-w">
+        <summary>Dimension weights</summary>
+        <div class="afc-seg" role="group" aria-label="Weight presets">
+          <button type="button" data-preset="balanced">Balanced</button>
+          <button type="button" data-preset="cost">Cost-first</button>
+          <button type="button" data-preset="risk">Risk-first</button>
+        </div>
+        <div id="afc-weights"></div>
+      </details>
+    </form>
+    <div class="afc-out" aria-live="polite">
+      <div class="afc-verdict">
+        <span class="afc-k">Recommended now</span>
+        <b id="afc-tier"></b>
+        <span class="afc-status" id="afc-status"></span>
+      </div>
+      <ol class="afc-ladder" id="afc-ladder" aria-label="Tiers"></ol>
+      <div class="afc-dims" id="afc-dims"></div>
+      <h4>Top blockers</h4>
+      <ul id="afc-blockers"></ul>
+      <h4>What would change the verdict</h4>
+      <ul id="afc-whatif"></ul>
+      <div class="afc-row">
+        <button type="button" class="afc-btn" id="afc-copy">Copy verdict memo</button>
+        <span class="afc-msg" id="afc-msg"></span>
+      </div>
+    </div>
+  </div>
+</div>
