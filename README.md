@@ -4,7 +4,7 @@ A small browser tool for deciding whether a feature should be AI at all, and if 
 
 You answer twelve plain-language questions about a feature: how much it matters, what data exists, what a wrong answer costs, and whether the economics work. AI Fit Check recommends the lowest tier that does the job (No AI, Rules, Classic ML, GenAI assist or Agent). It also names what's blocking a higher tier and the single change that would unlock it.
 
-[Try it on my portfolio](https://lakshmiprasanna93.github.io/#ai-fit-check) · [Read the decision log](docs/DECISIONS.md)
+[Try it on my portfolio](https://lakshmiprasanna93.github.io/ai-fit-check/) · [Read the decision log](docs/DECISIONS.md)
 
 This is a prototype. The scenarios are synthetic and describe no real company.
 
@@ -13,6 +13,15 @@ This is a prototype. The scenarios are synthetic and describe no real company.
 Most AI feature requests arrive with the answer already chosen. The question I keep asking in reviews runs the other way: what's the simplest thing that solves this problem, and what would have to be true before we hand it more autonomy?
 
 The answer is often "not AI yet." Sometimes a better page solves it, sometimes a rule, sometimes a classic model with a clear label to predict. When AI is the right call, there's usually a step between "it suggests" and "it acts" that teams skip. I wanted a repeatable way to make that call and to show the reasoning, not just the verdict.
+
+## My role
+
+| | |
+|---|---|
+| **My contribution** | I chose the problem and the product direction, and decided what shipped. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **None.** It scores your answers with rules and weights, and never calls a model. |
+| **Evidence and docs** | 15 tests and a decision log, on made-up scenarios. No PRD and no user testing yet. |
 
 ## How it decides
 
