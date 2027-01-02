@@ -112,6 +112,48 @@ test('never more than three blockers, and the memo lists the verdict', () => {
   for (const s of E.SCENARIOS) {
     const r = run(s);
     assert.ok(r.blockers.length <= 3);
-    assert.match(E.memo(s.name, { weights: B }, r), new RegExp('Recommended now:\\*\\* ' + r.tierName));
+    assert.match(E.memo(s.name, { weights: B }, r), new RegExp('Recommended technology:\\*\\* ' + r.tierName));
   }
+});
+
+test('readiness: suspicious-login suspension gets Rules but is not approved to act alone', () => {
+  const r = run(scen('auto-suspend'));
+  assert.equal(r.tierName, 'Rules');
+  assert.equal(r.readiness.label, 'Not approved');
+  assert.equal(r.readiness.safeguards[0].text, 'Human review before every action');
+  assert.equal(r.readiness.safeguards[0].met, false);
+  const m = E.memo('x', { weights: B }, r);
+  assert.match(m, /Autonomous execution:\*\* Not approved/);
+  assert.match(m, /Architecture suitability does not constitute production release approval\./);
+});
+
+test('readiness: same answers give the same status for every technology and weighting', () => {
+  for (const s of E.SCENARIOS) {
+    const tiers = new Set(), seen = new Set();
+    for (const shape of E.SHAPES) for (const w of Object.values(E.WEIGHT_PRESETS)) {
+      const r = E.evaluate({ shape: shape.id, answers: s.answers, weights: w });
+      tiers.add(r.tier); seen.add(JSON.stringify(r.readiness));
+    }
+    assert.ok(tiers.size > 1 || s.id === 'status-bot', s.id);
+    assert.equal(seen.size, 1, s.id);
+  }
+});
+
+test('readiness: adding review meets the safeguard but never approves autonomy', () => {
+  const a = { ...scen('auto-suspend').answers, r_review: 5 };
+  const r = E.evaluate({ shape: 'predict', answers: a, weights: B });
+  assert.equal(r.tierName, 'Classic ML');
+  assert.equal(r.readiness.status, 'blocked');
+  assert.equal(r.readiness.safeguards[0].met, true);
+});
+
+test('readiness: high cost always blocks; moderate cost blocks only when hard to undo', () => {
+  const st = x => E.readiness({ ...all(5), ...x }).status;
+  assert.equal(st({ r_cost: 2 }), 'blocked');
+  assert.equal(st({ r_cost: 3, r_reverse: 2 }), 'blocked');
+  assert.equal(st({ r_cost: 3 }), 'pilot');
+  assert.equal(st({ r_cost: 4, r_reverse: 2 }), 'pilot');
+  assert.equal(st({ d_golden: 2 }), 'pilot');
+  assert.equal(st({ o_team: 2 }), 'pilot');
+  assert.equal(st({}), 'eligible');
 });

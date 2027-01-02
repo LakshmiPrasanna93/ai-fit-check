@@ -33,6 +33,13 @@
   .afc-k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .afc-verdict b{display:block;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;margin:2px 0;color:var(--tc)}
   .afc-status{font-size:14px;color:var(--muted)}
+  .afc-ready{--rc:#a5630a;border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:10px;background:var(--bg);padding:12px 14px}
+  .afc-ready[data-status="blocked"]{--rc:#c0362c}
+  .afc-ready[data-status="eligible"]{--rc:#0b7a5f}
+  @media (prefers-color-scheme: dark){.afc-ready{--rc:#e0a04a}.afc-ready[data-status="blocked"]{--rc:#f0857b}.afc-ready[data-status="eligible"]{--rc:#3cc4a0}}
+  .afc-ready b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.25;margin:2px 0 4px;color:var(--rc)}
+  .afc-ready ul{margin:0 0 8px}
+  .afc-ready p{margin:0;font-size:13px;color:var(--muted)}
   .afc-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 4px;padding:0}
   .afc-ladder li{font-size:11px;font-weight:600;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted);line-height:1.2}
   .afc-ladder li.now{background:var(--tc);border-color:var(--tc);color:#fff}

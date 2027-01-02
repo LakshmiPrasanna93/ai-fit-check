@@ -28,15 +28,24 @@
     </form>
     <div class="afc-out" aria-live="polite">
       <div class="afc-verdict">
-        <span class="afc-k">Recommended now</span>
+        <span class="afc-k">Recommended technology</span>
         <b id="afc-tier"></b>
         <span class="afc-status" id="afc-status"></span>
       </div>
+      <div class="afc-ready" id="afc-ready">
+        <span class="afc-k">Autonomous execution</span>
+        <b id="afc-ready-label"></b>
+        <ul id="afc-ready-why"></ul>
+        <span class="afc-k">Required safeguards</span>
+        <ul id="afc-ready-safe"></ul>
+        <p id="afc-ready-note"></p>
+      </div>
+      <h4>Why this technology</h4>
       <ol class="afc-ladder" id="afc-ladder" aria-label="Tiers"></ol>
       <div class="afc-dims" id="afc-dims"></div>
-      <h4>Top blockers</h4>
+      <h4>Technology blockers</h4>
       <ul id="afc-blockers"></ul>
-      <h4>What would change the verdict</h4>
+      <h4>What would change the technology</h4>
       <ul id="afc-whatif"></ul>
       <div class="afc-row">
         <button type="button" class="afc-btn" id="afc-copy">Copy verdict memo</button>
