@@ -4,6 +4,8 @@ A small browser tool for deciding whether a feature should be AI at all, and if 
 
 You answer twelve plain-language questions about a feature: how much it matters, what data exists, what a wrong answer costs, and whether the economics work. AI Fit Check recommends the lowest tier that does the job (No AI, Rules, Classic ML, GenAI assist or Agent). It also names what's blocking a higher tier and the single change that would unlock it.
 
+A second, separate verdict says whether the feature may act without a person. Picking the right technology is not the same as approving it for release.
+
 [Try it on my portfolio](https://lakshmiprasanna93.github.io/ai-fit-check/) · [Read the decision log](docs/DECISIONS.md)
 
 This is a prototype. The scenarios are synthetic and describe no real company.
@@ -21,7 +23,7 @@ The answer is often "not AI yet." Sometimes a better page solves it, sometimes a
 | **My contribution** | I chose the problem and the product direction, and decided what shipped. |
 | **Development** | AI-assisted, under my direction. |
 | **AI in the product** | **None.** It scores your answers with rules and weights, and never calls a model. |
-| **Evidence and docs** | 15 tests and a decision log, on made-up scenarios. No PRD and no user testing yet. |
+| **Evidence and docs** | 19 tests and a decision log, on made-up scenarios. No PRD and no user testing yet. |
 
 ## How it decides
 
@@ -40,20 +42,40 @@ The answer is often "not AI yet." Sometimes a better page solves it, sometimes a
 4. **Minimum weighted score per tier:** Classic ML 3.0, GenAI assist 3.3, Agent 3.6. If a tier is blocked, the verdict steps down a fixed path, for example Agent → GenAI assist → Rules.
 5. **What would change the verdict.** The engine tries every single-answer change and reports the ones that raise the tier and the ones that would lower it.
 
+### The readiness verdict
+
+The recommended technology says what to build. **Autonomous execution** says whether it may act without a person. A fixed rule can lock out the wrong customer just as a model can, so this verdict ignores the recommended tier, the type of task and the weights.
+
+| Autonomous execution | When | Required safeguard |
+|---|---|---|
+| **Not approved** | A wrong answer costs high or severe, or it costs moderate and is hard to undo | Human review before every action |
+| **Limited pilot only** | Moderate cost, hard to undo, no golden set, or weak monitoring | Whichever is missing: sampled human review, a tested error rate, monitoring with a named owner |
+| **Eligible for release review** | None of the above | Monitoring and an off switch, confirmed in that review |
+
+Adding human review meets the safeguard. It doesn't turn "Not approved" into approval to run alone. For the suspicious-login scenario, the result reads:
+
+> **Recommended technology:** Rules
+> **Autonomous execution:** Not approved
+> **Required safeguard:** Human review before every action
+>
+> Architecture suitability does not constitute production release approval.
+
+The thresholds are illustrative. A real team would set its own.
+
 The reasoning behind each rule is in [the decision log](docs/DECISIONS.md).
 
 ## The eight scenarios
 
-| Scenario | Verdict | Why |
-|---|---|---|
-| Order and ticket status chatbot | No AI | The answer can be looked up; a status page does it |
-| Auto-suspend accounts on suspicious login | Rules (target: Classic ML) | Severe cost if wrong and nobody reviews it |
-| Churn-risk scoring | Classic ML | Clean history, a clear label, and a person acts on it |
-| Draft replies for support agents | GenAI assist | Agents edit before sending; drops to Rules under cost-first weights |
-| Internal meeting-scheduling agent | Agent | Low risk, easy to undo, strong ops |
-| Autonomous user provisioning | GenAI assist (target: Agent) | Access mistakes are severe and hard to undo |
-| Admin-settings copilot *(twist)* | GenAI assist ↔ Rules | Same feature; letting it apply changes unreviewed drops the tier |
-| Support ticket routing *(twist)* | Rules → Classic ML | Adding a labelled set unlocks the model |
+| Scenario | Technology | Autonomous execution | Why this technology |
+|---|---|---|---|
+| Order and ticket status chatbot | No AI | Eligible for release review | The answer can be looked up; a status page does it |
+| Auto-suspend accounts on suspicious login | Rules (target: Classic ML) | Not approved | Severe cost if wrong and nobody reviews it |
+| Churn-risk scoring | Classic ML | Eligible for release review | Clean history, a clear label, and a person acts on it |
+| Draft replies for support agents | GenAI assist | Limited pilot only | Agents edit before sending; drops to Rules under cost-first weights |
+| Internal meeting-scheduling agent | Agent | Eligible for release review | Low risk, easy to undo, strong ops |
+| Autonomous user provisioning | GenAI assist (target: Agent) | Not approved | Access mistakes are severe and hard to undo |
+| Admin-settings copilot *(twist)* | GenAI assist ↔ Rules | Limited pilot only ↔ Not approved | Same feature; letting it apply changes unreviewed drops the tier |
+| Support ticket routing *(twist)* | Rules → Classic ML | Limited pilot only → Eligible for release review | Adding a labelled set unlocks the model |
 
 ## Running it
 
@@ -65,7 +87,7 @@ To run the tests (Node 18 or later):
 node --test tests/engine.test.js
 ```
 
-All 15 tests pass. They cover every gate, the fallback path, the minimum scores, weight sensitivity, both twist scenarios, input clamping, and a check that every suggested change really flips the verdict when applied.
+All 19 tests pass. They cover every gate, the fallback path, the minimum scores, weight sensitivity, both twist scenarios, the separation between the two verdicts, input clamping, and a check that every suggested change really flips the verdict when applied.
 
 If you change anything in `src/`, rebuild the page with:
 

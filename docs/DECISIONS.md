@@ -106,6 +106,27 @@ Only one of the eight lands on Agent, on purpose.
 
 ---
 
+## 9. Technology and readiness are separate verdicts
+
+**Context.** The risk gate caps a costly, unreviewed decision at Rules. On its own that reads as if rules were safe to run. They aren't: a fixed rule that suspends accounts on suspicious logins can lock out the wrong customer, and it does so every time the pattern matches.
+
+**Options.**
+- Add a warning line to the Rules verdict
+- Lower the tier further, to No AI
+- Give a second verdict on whether the feature may act without a person
+
+**Chose:** a second verdict, with three outcomes: not approved, limited pilot only, or eligible for release review. It reads the answers on cost of a wrong answer, reversibility, golden set and monitoring. It never reads the tier, the type of task or the weights, and a test checks that.
+
+None of the outcomes says "approved". The tool can say a feature is worth reviewing for release, but a person accountable for it has to decide.
+
+**Human review is the safeguard, not a way around it.** Adding a reviewer can unlock a higher technology tier, and it meets the required safeguard. Autonomous execution stays "Not approved", because the reviewer is the reason it is safe.
+
+**Trade-off.** Two verdicts take longer to read than one. The thresholds are also illustrative, not taken from a real risk policy.
+
+**Would reverse if** teams already ran a formal release review that covered this. Then the tool should link to that review instead of repeating it.
+
+---
+
 ## What I left out
 
 - **Model and vendor choice.** That comes after the tier, and the [AI Run Calculator](https://github.com/LakshmiPrasanna93/ai-run-calculator) covers cost.

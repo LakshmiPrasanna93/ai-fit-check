@@ -182,6 +182,45 @@
     return { ups: ups.slice(0, 3), downs: downs.slice(0, 2) };
   }
 
+  const RELEASE_NOTE = 'Architecture suitability does not constitute production release approval.';
+  const READINESS = {
+    blocked:  { label: 'Not approved', until: 'It can flag or recommend. A person takes the action.' },
+    pilot:    { label: 'Limited pilot only', until: 'It can act on a small, monitored group once the safeguards are in place.' },
+    eligible: { label: 'Eligible for release review', until: 'The release owner still has to sign it off.' },
+  };
+
+  // Second verdict: may this act without a person? It takes only the answers. The tier, task
+  // shape and weights are left out on purpose, because a rule can do as much harm as a model.
+  // Human review does not change the status either. It is the safeguard, not a reason to remove it.
+  function readiness(answers) {
+    const { a } = normalise({ answers });
+    const opt = id => '"' + QMAP[id].opts[a[id] - 1] + '"';
+    const reasons = [], safeguards = [];
+    const severe = a.r_cost <= 2;
+    const hardToUndo = a.r_reverse <= 2;
+    const blocked = severe || (hardToUndo && a.r_cost === 3);
+
+    if (a.r_cost <= 3) reasons.push('Cost of a wrong answer: ' + opt('r_cost'));
+    if (hardToUndo) reasons.push('Reversibility: ' + opt('r_reverse'));
+    if (a.d_golden <= 2) reasons.push('Golden set: ' + opt('d_golden') + ', so the error rate is unknown');
+    if (a.o_team <= 2) reasons.push('Team and monitoring: ' + opt('o_team'));
+    const status = blocked ? 'blocked' : reasons.length ? 'pilot' : 'eligible';
+
+    if (blocked) {
+      safeguards.push({ id: 'review', met: a.r_review === 5, text: 'Human review before every action',
+        note: a.r_review === 5 ? 'in place, keep it' : 'missing, today\'s answer is ' + opt('r_review') });
+    } else if (a.r_cost === 3 || hardToUndo) {
+      safeguards.push({ id: 'review', met: a.r_review >= 3, text: 'Human review of a sample of actions',
+        note: a.r_review >= 3 ? 'in place, keep it' : 'missing, today\'s answer is ' + opt('r_review') });
+    }
+    if (a.d_golden <= 2) safeguards.push({ id: 'evals', met: false, text: 'A tested error rate', note: 'missing, build a golden set first' });
+    if (a.o_team <= 2) safeguards.push({ id: 'monitoring', met: false, text: 'Monitoring with a named owner', note: 'missing' });
+    if (status === 'eligible') safeguards.push({ id: 'stop', met: null, text: 'Monitoring and an off switch', note: 'confirm in the release review' });
+    if (!reasons.length) reasons.push('Mistakes are cheap, can be undone and can be measured');
+
+    return { status, label: READINESS[status].label, until: READINESS[status].until, reasons, safeguards, note: RELEASE_NOTE };
+  }
+
   function evaluate(input) {
     const { a } = normalise(input);
     const r = decide(input);
@@ -207,7 +246,8 @@
       tierName: TIERS[r.tier],
       target: r.target,
       targetName: TIERS[r.target],
-      ready: r.tier === r.target,
+      ready: r.tier === r.target, // the technology fits; says nothing about release
+      readiness: readiness(a),
       score: r.score,
       avgs: r.avgs,
       blockers: blockers.slice(0, 3),
@@ -220,17 +260,28 @@
     const L = [];
     L.push('# AI Fit Check: ' + (name || 'Untitled feature'));
     L.push('');
-    L.push('**Recommended now:** ' + res.tierName + (res.ready ? ' (ready)' : ' · **Target:** ' + res.targetName + ' (not yet)'));
+    L.push('**Recommended technology:** ' + res.tierName + (res.ready ? ' (fits the task)' : ' · **Target:** ' + res.targetName + ' (not yet)'));
     L.push('**Weighted score:** ' + res.score.toFixed(2) + ' / 5');
     L.push('');
     L.push('| Dimension | Score | Weight |');
     L.push('|---|---:|---:|');
     for (const d of DIMS) L.push('| ' + d.label + ' | ' + res.avgs[d.id].toFixed(1) + ' | ' + (input.weights ? input.weights[d.id] : 25) + '% |');
     L.push('');
-    L.push('## Top blockers');
+    L.push('## Operational readiness');
+    L.push('**Autonomous execution:** ' + res.readiness.label);
+    L.push('');
+    L.push('Why:');
+    res.readiness.reasons.forEach(x => L.push('- ' + x));
+    L.push('');
+    L.push('Required safeguards:');
+    res.readiness.safeguards.forEach(x => L.push('- ' + x.text + ' (' + x.note + ')'));
+    L.push('');
+    L.push(res.readiness.until + ' ' + res.readiness.note);
+    L.push('');
+    L.push('## Technology blockers');
     if (res.blockers.length) res.blockers.forEach(b => L.push('- ' + b)); else L.push('- None');
     L.push('');
-    L.push('## What would change the verdict');
+    L.push('## What would change the technology');
     if (res.ups.length) res.ups.forEach(u => L.push('- ' + u.text));
     else if (!res.ready) L.push('- No single change is enough. Several answers have to improve together.');
     res.downs.forEach(d => L.push('- Risk: ' + d.text));
@@ -273,7 +324,7 @@
       ] } },
   ];
 
-  const api = { TIERS, SHAPES, DIMS, QUESTIONS, WEIGHT_PRESETS, MIN_SCORE, SCENARIOS, evaluate, decide, memo, dimAverages, weightedScore };
+  const api = { TIERS, SHAPES, DIMS, QUESTIONS, WEIGHT_PRESETS, MIN_SCORE, SCENARIOS, evaluate, decide, readiness, memo, dimAverages, weightedScore };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AFC = api;
 })(this);

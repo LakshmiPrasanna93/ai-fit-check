@@ -114,8 +114,15 @@
     box.style.setProperty('--tc', TIER_VARS[r.tier]);
     $('#afc-tier').textContent = r.tierName;
     $('#afc-status').textContent = r.ready
-      ? 'Ready · weighted score ' + r.score.toFixed(2) + ' / 5'
+      ? 'Fits the task · weighted score ' + r.score.toFixed(2) + ' / 5'
       : 'Not yet: ' + r.targetName + ' · weighted score ' + r.score.toFixed(2) + ' / 5';
+
+    const rd = r.readiness;
+    $('#afc-ready').dataset.status = rd.status;
+    $('#afc-ready-label').textContent = rd.label;
+    $('#afc-ready-why').replaceChildren(...rd.reasons.map(t => el('li', null, t)));
+    $('#afc-ready-safe').replaceChildren(...rd.safeguards.map(g => el('li', null, g.text + ' (' + g.note + ')')));
+    $('#afc-ready-note').textContent = rd.until + ' ' + rd.note;
 
     const lad = $('#afc-ladder'); lad.innerHTML = '';
     E.TIERS.forEach((t, i) => {
